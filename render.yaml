@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ai-mock-interviewer
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: sh -c "uvicorn mcp_server.api:app --host 0.0.0.0 --port 8000 & streamlit run app.py --server.port 10000 --server.address 0.0.0.0"
+    envVars:
+      - key: LANGCHAIN_TRACING_V2
+        value: false
